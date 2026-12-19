@@ -696,3 +696,7 @@ README 面向使用者展示作者、语言/框架地图、任务入口、设计
 
 ## RN 运行交付约束（2026-11-24）
 环境配置 dev/test/prod 与构建类型 debug/release 分开；生成环境、装机、签名与打包脚本，缺少配置立即报错。不得将静态验证写成真机或签名发布成功。
+
+## 六种移动端项目页面契约（2026-12）
+
+闲置交换、家庭用药、旅行搭子、个人接单、街区小店与家庭餐桌属于 uniapp-ui-template-builder-skill 的场景组装任务。先读取 frontend/uniapp/uniapp-ui-template-builder-skill/references/mobile-project-ideas-six.md，复用基础容器、主题变量与统一图标；UE 图只能作为视觉参考，业务状态必须由数据驱动。不得声称六套现成可运行模板已经交付，也不得把 UI Lab 资源设为技能的默认依赖。

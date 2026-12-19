@@ -704,3 +704,7 @@ uniapp-ui-template-builder、UI Template Builder
 
 ## 模板模块隔离（发布要求）
 profile、profile-gallery、profile-scenic 与 commerce 为平级目录，独立入口、数据和局部布局，禁止用商城 current_theme.md 覆盖个人中心。basic_theme.md 是全项目视觉契约，接入项目时经用户选择绑定根容器；本轮兼容主题变量仍限定 data-commerce-theme 作用域，既有个人中心不会自动被改色。
+
+## 六种移动端项目方向
+
+用户要求闲置交换、家庭用药、旅行搭子、个人接单、街区小店或家庭餐桌页面时，先读取 [六场景页面实施契约](references/mobile-project-ideas-six.md)。这些是基于既有主题、容器和图标能力的组装指引，不代表已交付六套可运行模板。图片与品牌素材由项目资源配置传入，不能依赖某期 UI Lab OSS 资产；按契约完成真实数据、交互状态与目标端验收。

@@ -426,3 +426,7 @@ MIT License — 自由使用、修改、商用。
 
 ### React Native 运行交付
 `react-native-generate-skill` 补齐 dev/test/prod 环境与运行、签名打包脚本。使用前读取 [运行交付规范](frontend/react/react-native-generate-skill/references/runtime-delivery.md)，验证范围见同目录审计记录。
+
+### 六种移动端项目页面组装
+
+uniapp-ui-template-builder-skill 新增 [六场景实施契约](frontend/uniapp/uniapp-ui-template-builder-skill/references/mobile-project-ideas-six.md)，覆盖闲置交换、家庭用药、旅行搭子、个人接单、街区小店与家庭餐桌的首页和操作页。它复用现有主题、容器和图标能力；业务页面仍需在目标项目实现与验收。
