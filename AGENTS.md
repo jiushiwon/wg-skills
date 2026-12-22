@@ -700,3 +700,7 @@ README 面向使用者展示作者、语言/框架地图、任务入口、设计
 ## 六种移动端项目页面契约（2026-12）
 
 闲置交换、家庭用药、旅行搭子、个人接单、街区小店与家庭餐桌属于 uniapp-ui-template-builder-skill 的场景组装任务。先读取 frontend/uniapp/uniapp-ui-template-builder-skill/references/mobile-project-ideas-six.md，复用基础容器、主题变量与统一图标；UE 图只能作为视觉参考，业务状态必须由数据驱动。不得声称六套现成可运行模板已经交付，也不得把 UI Lab 资源设为技能的默认依赖。
+
+## Blender 到 Three.js 的模型交接
+
+threejs-motion-skill 的 GLB 工作流见 frontend/threejs-motion-skill/references/blender-glb-workflow.md。新增示例应区分模型准备、网页交互、静态降级和已验证范围；不得把 Blender 素材生成或真机验收写成已自动完成。

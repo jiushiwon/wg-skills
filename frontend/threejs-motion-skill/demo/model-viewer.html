@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLB 模型展示最小示例</title>
+<style>body{margin:0;background:#f2f4f8;color:#17243b;font:16px system-ui}main{max-width:900px;margin:32px auto;padding:20px}#stage{height:min(66vh,580px);min-height:360px;background:#dce5ef;position:relative}#stage canvas{display:block}button{padding:10px 18px;margin:14px 8px 0 0}#status{min-height:24px}#fallback{position:absolute;inset:0;display:grid;place-items:center;color:#526070}</style></head>
+<body><main><h1>一个能点击的 3D 展示页</h1><p>将 Blender 导出的 model.glb 放到本文件同级目录。没有模型时仍显示静态占位。</p><div id="stage"><div id="fallback">把 model.glb 放到 demo 目录，再刷新页面</div></div><p id="status" role="status">准备加载模型</p><button id="reset">重置视角</button><button id="pause">暂停旋转</button></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const stage=document.querySelector('#stage'),status=document.querySelector('#status'),fallback=document.querySelector('#fallback');
+let renderer,scene,camera,controls,model,raf=0,paused=false;
+try{
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);stage.append(renderer.domElement);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,1.2,4);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x607088,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,5,4);scene.add(light);
+ controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+ const loader=new GLTFLoader();loader.load('./model.glb',gltf=>{
+  model=gltf.scene;scene.add(model);const box=new THREE.Box3().setFromObject(model),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());model.position.sub(center);camera.position.set(0,size.y*.25,Math.max(size.length()*1.4,2));camera.lookAt(0,0,0);controls.update();fallback.remove();status.textContent='模型已加载：拖拽旋转，点击模型查看反馈';
+ },undefined,()=>{renderer.domElement.style.display='none';status.textContent='模型未加载。检查 model.glb 路径、导出格式和本地服务器。';});
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();renderer.domElement.addEventListener('pointerup',e=>{if(!model)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);if(raycaster.intersectObject(model,true).length)status.textContent='点中了模型：这里可以打开商品详情或故事';});
+ const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});resize.observe(stage);
+ document.querySelector('#reset').onclick=()=>{camera.position.set(0,1.2,4);controls.target.set(0,0,0);controls.update()};document.querySelector('#pause').onclick=()=>{paused=!paused;document.querySelector('#pause').textContent=paused?'继续旋转':'暂停旋转'};
+ function frame(){raf=requestAnimationFrame(frame);if(model&&!paused)model.rotation.y+=.003;controls.update();renderer.render(scene,camera)}frame();
+ addEventListener('pagehide',()=>{cancelAnimationFrame(raf);resize.disconnect();controls.dispose();model?.traverse(o=>{o.geometry?.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose()}}});renderer.dispose()},{once:true});
+}catch{fallback.textContent='当前浏览器无法显示 3D，请查看静态产品图';status.textContent='3D 不可用';}
+</script></body></html>
